@@ -17,9 +17,17 @@ The website is built with HTML/CSS and JavaScript (d3.js and jQuery) on the fron
 * Main Flask file is in /var/www/wsgi and is named routes.py
 * There is a view function that just calls render_template() for each HTML page so if you want to add new page, need to include a new view function and call render_template on that new HTML file
 * There is a view function and route for each AJAX request, where path specified in app.route is the path used for AJAX request. Change how/what data is gathered from PostgreSQL database and/or how the data is formatted for response here 
+* Flask also allows for dynamic routes where multiple URL paths can match to same view function, which is how the HTML pages for results from various countries and sources are rendered.
 
 ## WSGI
 * mod_wsgi is used to make sure AJAX requests to code doesn't just return as plain text, and because Python friendly
 * wsgi file is in /var/www/wsgi and is named collector.wsgi
 * In the from ... import app statement, make sure name in ... to match name of main Flask file
 * Last 2 lines makes sure errors are logged in /var/log/apache2/error.log
+
+## SQL Queries
+* Results have been combined into capture_counts with rows for result, country, parked or live, source, and number of URLs sharing all of the aforementioned values.
+
+## Other
+* There are Apache configuration files that shouldn't need to be changed unless a very different feature is going to be added
+* For any other questions, feel free to reach me at alexyu0925@gmail.com
